@@ -14,14 +14,14 @@ const Navbar = ({ planCount = 0, savedCount = 0 }) => {
   ];
 
   return (
-    <nav className="navbar bg-base-100 shadow-sm px-2 sm:px-4 lg:px-8">
+    <nav className="navbar sticky top-0 z-50 border-b border-white/10 bg-[#0b132b]/95 px-2 text-white shadow-sm backdrop-blur-md sm:px-4 lg:px-8">
       {/* Left: Logo + Mobile Menu */}
       <div className="navbar-start gap-1">
         <div className="dropdown">
           <div
             tabIndex={0}
             role="button"
-            className="btn btn-ghost btn-sm px-2 lg:hidden"
+            className="btn btn-ghost btn-sm px-2 text-white hover:bg-white/10 lg:hidden"
           >
             <svg
               aria-label="Menu"
@@ -41,7 +41,7 @@ const Navbar = ({ planCount = 0, savedCount = 0 }) => {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-20 mt-3 w-52 p-2 shadow"
+            className="menu menu-sm dropdown-content rounded-box z-20 mt-3 w-52 border border-white/10 bg-[#0b132b] p-2 text-white shadow-lg"
           >
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -51,8 +51,8 @@ const Navbar = ({ planCount = 0, savedCount = 0 }) => {
                     href={link.href}
                     className={
                       isActive
-                        ? 'bg-[#ccff00] text-black font-semibold'
-                        : 'font-medium'
+                        ? 'bg-[#ccff00] font-semibold text-black'
+                        : 'font-medium text-slate-200 hover:bg-white/10 hover:text-white'
                     }
                   >
                     {link.name}
@@ -65,7 +65,7 @@ const Navbar = ({ planCount = 0, savedCount = 0 }) => {
 
         <Link
           href="/"
-          className="flex items-center gap-1.5 text-lg font-bold tracking-tight text-base-content hover:opacity-90 transition-opacity sm:gap-2.5 sm:text-xl"
+          className="flex items-center gap-1.5 text-lg font-bold tracking-tight text-white transition-opacity hover:opacity-90 sm:gap-2.5 sm:text-xl"
         >
           <Image
             src="/logo.png"
@@ -87,10 +87,10 @@ const Navbar = ({ planCount = 0, savedCount = 0 }) => {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`px-4 py-2 rounded-full text-sm transition-colors ${
+                  className={`rounded-full px-4 py-2 text-sm transition-colors ${
                     isActive
-                      ? 'bg-[#ccff00] text-black font-semibold'
-                      : 'text-base-content hover:bg-base-200 font-medium'
+                      ? 'bg-[#ccff00] font-semibold text-black'
+                      : 'font-medium text-slate-200 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {link.name}
@@ -106,7 +106,7 @@ const Navbar = ({ planCount = 0, savedCount = 0 }) => {
         {/* Plan badge: filled pill with accent background */}
         <Link
           href="/my-plan"
-          className="flex items-center gap-1.5 rounded-full bg-[#ccff00] px-2.5 py-1 text-xs font-semibold text-black hover:opacity-90 transition-opacity sm:gap-2 sm:px-4 sm:py-1.5 sm:text-sm"
+          className="flex items-center gap-1.5 rounded-full bg-[#ccff00] px-2.5 py-1 text-xs font-semibold text-black transition-opacity hover:opacity-90 sm:gap-2 sm:px-4 sm:py-1.5 sm:text-sm"
         >
           <span>Plan</span>
           <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-black/15 px-1 text-[10px] font-bold sm:h-5 sm:min-w-5 sm:px-1.5 sm:text-xs">
@@ -117,10 +117,10 @@ const Navbar = ({ planCount = 0, savedCount = 0 }) => {
         {/* Saved badge: pill with outline/border only */}
         <Link
           href="/my-plan"
-          className="flex items-center gap-1.5 rounded-full border border-base-content/30 px-2.5 py-1 text-xs font-semibold text-base-content hover:bg-base-200 transition-colors sm:gap-2 sm:px-4 sm:py-1.5 sm:text-sm"
+          className="flex items-center gap-1.5 rounded-full border border-white/25 px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-white/10 sm:gap-2 sm:px-4 sm:py-1.5 sm:text-sm"
         >
           <span>Saved</span>
-          <span className="flex h-4 min-w-4 items-center justify-center rounded-full border border-base-content/30 px-1 text-[10px] font-bold sm:h-5 sm:min-w-5 sm:px-1.5 sm:text-xs">
+          <span className="flex h-4 min-w-4 items-center justify-center rounded-full border border-white/25 px-1 text-[10px] font-bold sm:h-5 sm:min-w-5 sm:px-1.5 sm:text-xs">
             {savedCount}
           </span>
         </Link>

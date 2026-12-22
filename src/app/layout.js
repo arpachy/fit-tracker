@@ -2,6 +2,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/footer";
+import { ToastContainer } from "react-toastify";
+
 
 
 const geistSans = Geist({
@@ -25,10 +27,12 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-screen flex-col bg-[#0b132b] text-white">
+      
         <Navbar />
         {children}
         <Footer />
+       <ToastContainer position="top-right" autoClose={3000} />
       </body>
     </html>
   );

@@ -9,7 +9,11 @@ const oswald = Oswald({
   weight: ['700'],
 });
 
-const Library = () => {
+const Library = async () => {
+  const res = await fetch('http://localhost:3000/data.json',{ cache: 'no-store' });
+  const workouts = await res.json();
+
+  
   return (
     <section
       id="library"
