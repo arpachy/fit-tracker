@@ -3,9 +3,8 @@ import "./globals.css";
 import Navbar from "./Components/Navbar";
 import { ToastContainer } from "react-toastify";
 import Footer from "./Components/shared/footer";
-
-
-
+import "react-toastify/dist/ReactToastify.css";
+import FitProvider from "../context/fitContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,12 +28,17 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-[#0b132b] text-white">
-      {/* <FitProvider> */}
+      <FitProvider>
         <Navbar />
         {children}
         <Footer />
-       <ToastContainer position="top-right" autoClose={3000} />
-      {/* </FitProvider> */}
+       <ToastContainer
+  position="top-right"
+  autoClose={2500}
+  theme="dark"
+  toastClassName="border border-[#ccff00]/40 bg-[#1c2541] text-white"
+/>
+      </FitProvider>
       </body>
     </html>
   );
