@@ -1,5 +1,5 @@
 "use client";
-
+import { useSearchParams } from "next/navigation";
 import React, { useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -20,8 +20,16 @@ const MyPlanPage = () => {
     setSavedList = () => {},
   } = useContext(FitContext);
 
-  const [activeTab, setActiveTab] = useState("plan"); // "plan" | "saved"
-  const [sortBy, setSortBy] = useState("duration"); // "duration" | "calories" | "rating"
+const searchParams = useSearchParams();
+const tabFromUrl = searchParams.get("tab");
+const [activeTab, setActiveTab] = useState("plan");
+
+const currentTab =
+  tabFromUrl === "saved" ? "saved" : tabFromUrl === "plan" ? "plan" : activeTab;
+
+
+
+  const [sortBy, setSortBy] = useState("duration");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -29,19 +37,19 @@ const MyPlanPage = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Live totals from Today's Plan
-  const totalExercises = planList.length;
-  const totalMinutes = planList.reduce(
+  const rawList = currentTab === "plan" ? planList : savedList;
+
+  const totalExercises = rawList.length;
+  const totalMinutes = rawList.reduce(
     (sum, item) => sum + Number(item.duration || 0),
     0
   );
-  const totalCalories = planList.reduce(
+  const totalCalories = rawList.reduce(
     (sum, item) => sum + Number(item.caloriesBurned || 0),
     0
   );
 
-  // Active list + sorting
-  const rawList = activeTab === "plan" ? planList : savedList;
+  // Sorting
   const displayedList = [...rawList].sort((a, b) => {
     if (sortBy === "duration") return Number(b.duration || 0) - Number(a.duration || 0);
     if (sortBy === "calories")

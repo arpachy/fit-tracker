@@ -108,9 +108,9 @@ const Navbar = () => {
 
       {/* Right: Status Badges */}
       <div className="navbar-end flex items-center gap-1.5 sm:gap-2">
-        {/* Plan badge: filled pill with accent background */}
+        {/* Plan badge */}
         <Link
-          href="/my-plan"
+          href="/myPlan?tab=plan"
           className="flex items-center gap-1.5 rounded-full bg-[#ccff00] px-2.5 py-1 text-xs font-semibold text-black transition-opacity hover:opacity-90 sm:gap-2 sm:px-4 sm:py-1.5 sm:text-sm"
         >
           <span>Plan</span>
@@ -119,9 +119,9 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Saved badge: pill with outline/border only */}
+        {/* Saved badge */}
         <Link
-          href="/my-plan"
+          href="/myPlan?tab=saved"
           className="flex items-center gap-1.5 rounded-full border border-white/25 px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-white/10 sm:gap-2 sm:px-4 sm:py-1.5 sm:text-sm"
         >
           <span>Saved</span>

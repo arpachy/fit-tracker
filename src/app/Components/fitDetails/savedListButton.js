@@ -10,10 +10,9 @@ const SavedListButton = ({ workout }) => {
   const handleSave = () => {
     const alreadySaved = savedList.some((item) => item.id === workout.id);
     if (alreadySaved) {
-      toast.info(`"${workout.name}" is already saved for later!`);
+      toast.info("Already saved for later!");
       return;
     }
-
     setSavedList((prev) => [...prev, workout]);
     toast.success(`Saved "${workout.name}" for later!`);
   };

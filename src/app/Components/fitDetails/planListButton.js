@@ -10,9 +10,10 @@ const PlanListButton = ({ workout }) => {
   const handleAddToPlan = () => {
     const alreadyExists = planList.some((item) => item.id === workout.id);
     if (alreadyExists) {
-      toast.info(`"${workout.name}" is already in today's plan!`);
+      toast.error("Already in your plan");
       return;
     }
+  ;
 
     if (planList.length >= 5) {
       toast.error("Daily cap of 5 workouts reached!");

@@ -22,7 +22,7 @@ const Library = async () => {
       {/* Section Header */}
       <div className="mb-8">
         <h2
-          className={`${oswald.className} text-2xl font-bold uppercase tracking-wide text-black sm:text-3xl`}
+          className={`${oswald.className} text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl`}
         >
           THE LIBRARY
         </h2>
