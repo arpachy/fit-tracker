@@ -9,10 +9,11 @@ const oswald = Oswald({
   weight: ['700'],
 });
 
-const Library = async () => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/data.json`, { cache: 'no-store' });
-  const workouts = await res.json();
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
+const Library = async () => {
+  const res = await fetch(`${baseUrl}/data.json`, { cache: "no-store" });
+  const workouts = await res.json();
   
   return (
     <section
