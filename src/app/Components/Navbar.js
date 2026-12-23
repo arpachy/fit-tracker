@@ -3,14 +3,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React from 'react';
+import React, { useContext } from 'react';
+import { FitContext } from '../../context/fitContext';
 
-const Navbar = ({ planCount = 0, savedCount = 0 }) => {
+const Navbar = () => {
   const pathname = usePathname();
+  const { planList = [], savedList = [] } = useContext(FitContext);
+
+  const planCount = planList.length;
+  const savedCount = savedList.length;
 
   const navLinks = [
-    { name: 'Workout', href: '/workout' },
-    { name: 'My Plan', href: '/my-plan' },
+    { name: 'Workout', href: '/' },
+    { name: 'My Plan', href: '/myPlan' },
   ];
 
   return (
