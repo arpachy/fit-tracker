@@ -3,18 +3,13 @@ import Link from 'next/link';
 import React from 'react';
 import { Oswald } from 'next/font/google';
 import workouts from '../../../../public/data.json';
-  
+
 const oswald = Oswald({
   subsets: ['latin'],
   weight: ['700'],
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-
-const Library = async () => {
-  const res = await fetch(`${baseUrl}/data.json`, { cache: "no-store" });
-  const workouts = await res.json();
-  
+const Library = () => {
   return (
     <section
       id="library"
