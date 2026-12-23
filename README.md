@@ -9,6 +9,8 @@
 **Train hard, log honest.**  
 A modern, dark-themed fitness web application to browse workouts, build your daily exercise plan, save favorites, and track your minutes and calories in real time.
 
+🔴 Live link: https://fit-tracker-qiei-ix5tan3xn-arpachy.vercel.app/
+
 ![Next.js](https://img.shields.io/badge/Next.js-App_Router-black?style=for-the-badge&logo=next.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-Context_API-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styled-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)
